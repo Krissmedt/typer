@@ -1,0 +1,16 @@
+{
+  "name": "@krissmedt/typer",
+  "version": "0.1.0",
+  "exports": "./mod.ts",
+  "tasks": {
+    "dev": "deno test --watch",
+    "test": "deno check && deno run -A vitest"
+  },
+  "license": "MIT",
+  "imports": {
+    "@deno/vite-plugin": "npm:@deno/vite-plugin@^1.0.5",
+    "vite-tsconfig-paths": "npm:vite-tsconfig-paths@^6.0.2",
+    "vitest": "npm:vitest@^4.0.16"
+  },
+  "nodeModulesDir": "auto"
+}
