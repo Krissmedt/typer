@@ -1,7 +1,12 @@
 {
   "name": "@krissmedt/typer",
   "version": "0.1.0",
-  "exports": "./mod.ts",
+  "exports": {
+    "./algebra/interface-utils": "./algebra/interface-utils.ts",
+    "./results/err": "./results/err.ts",
+    "./results/errs": "./results/errs.ts",
+    "./results/ok": "./results/ok.ts"
+  },
   "tasks": {
     "dev": "deno test --watch",
     "test": "deno check && deno run -A vitest"

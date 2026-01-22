@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'vitest';
-import { $Ok, $Err, $Errs, type Ok, type Err, type Errs } from "./results.ts";
-import { fail } from "node:assert";
+import * as $Ok from "./ok.ts";
+import type { Ok } from "./ok.ts";
+import * as $Err from "./err.ts";
+import type { Err } from "./err.ts";
+import * as $Errs from "./errs.ts";
+import type { Errs } from "./errs.ts";
 
 describe('Results', () => {
 	test('Ok indicates no error and contains success value', () => {
@@ -11,7 +15,7 @@ describe('Results', () => {
 		if (!result.isError && result.kind === "ok") {
 			expect(result.value).toStrictEqual(testValue);
 		} else {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		}
 	});
 
@@ -23,7 +27,7 @@ describe('Results', () => {
 		if (result.isError && result.kind === "error") {
 			expect(result.error).toStrictEqual(testError);
 		} else {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		}
 	});
 
@@ -36,7 +40,7 @@ describe('Results', () => {
 		if (!successResult.isError && successResult.kind === "ok") {
 			expect(successResult.value).toStrictEqual(testValue);
 		} else {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		}
 
 		const failureResult = $Err.of(testError) as Ok<TestType> | Err;
@@ -44,7 +48,7 @@ describe('Results', () => {
 		if (failureResult.isError && failureResult.kind === "error") {
 			expect(failureResult.error).toBe(testError);
 		} else {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		}
 	});
 
@@ -55,7 +59,7 @@ describe('Results', () => {
 		const successResult = testValue as TestType | Err;
 
 		if ($Err.check(successResult)) {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		} else {
 			expect(successResult).toStrictEqual(testValue);
 		}
@@ -65,7 +69,7 @@ describe('Results', () => {
 		if ($Err.check(failureResult)) {
 			expect(failureResult.error).toBe(testError);
 		} else {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		}
 	});
 
@@ -78,7 +82,7 @@ describe('Results', () => {
 		if (!successResult.isError && successResult.kind === "ok") {
 			expect(successResult.value).toStrictEqual(testValue);
 		} else {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		}
 
 		const failureResult = $Errs.of(testErrors) as Ok<TestType> | Errs;
@@ -88,7 +92,7 @@ describe('Results', () => {
 			expect(failureResult.errors[0]).toBe("error1: reason1");
 			expect(failureResult.errors[1]).toBe("error2: reason2");
 		} else {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		}
 	});
 
@@ -99,7 +103,7 @@ describe('Results', () => {
 		const successResult = testValue as TestType | Errs;
 
 		if ($Errs.check(successResult)) {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		} else {
 			expect(successResult).toStrictEqual(testValue);
 		}
@@ -111,7 +115,7 @@ describe('Results', () => {
 			expect(failureResult.errors[0]).toBe("error1: reason1");
 			expect(failureResult.errors[1]).toBe("error2: reason2");
 		} else {
-			fail("Should not happen")
+			throw new Error("Should not happen");
 		}
 	});
 });
